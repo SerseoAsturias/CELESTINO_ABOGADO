@@ -1,0 +1,2463 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="showroom">
+  <title>Propuesta de Crecimiento Digital — Celestino García Carreño Abogados</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@100..900&family=Inter:wght@100..900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js" defer></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Showroom) */
+      --background: #fbfbfd;
+      --surface-container-low: #f5f5f7;
+      --surface-container: #e8e8ed;
+      --surface-container-high: #dcdce1;
+
+      /* Ink */
+      --on-surface: #1d1d1f;
+      --on-surface-variant: #6e6e73;
+
+      /* Rules */
+      --outline: #d2d2d7;
+      --outline-variant: #e5e5ea;
+
+      /* Accents */
+      --primary: #006bd6;
+      --on-primary: #ffffff;
+      --primary-hover: #0055ad;
+      --primary-container: #e8f1fd;
+      --on-primary-container: #0058b0;
+      --secondary: #bf4800;
+      --secondary-container: #fdf0e6;
+      --tertiary: #1d1d1f;
+      --error: #d70015;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #1d7432;
+      --on-positive: #ffffff;
+      --positive-container: #e7f4eb;
+      --on-positive-container: #145323;
+      --warning: #9a5b00;
+      --warning-container: #fcf3e3;
+      --focus: var(--primary);
+
+      /* Data series */
+      --data-1: #006bd6;
+      --data-2: #bf4800;
+      --data-3: #1d7432;
+      --data-4: #8944ab;
+      --data-context: #aeaeb2;
+
+      /* Fonts */
+      --font-headline: 'Inter Tight', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'Inter', sans-serif;
+
+      /* Shape */
+      --rounded: 9999px;
+      --rounded-md: 0.75rem;
+      --rounded-lg: 1.25rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --headline-tracking: -0.035em;
+      --section-tracking: -0.025em;
+      --figure-tracking: -0.03em;
+      --tile-shadow-hover: 0 8px 28px rgb(0 0 0 / 0.08);
+      --focus-ring: 0 0 0 3px var(--primary-container), 0 0 0 2px var(--focus);
+      --chevron: " \203A";
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.375rem, 1.35rem + 3.8vw, 4.35rem);
+      --headline-size: clamp(1.75rem, 1.2rem + 2vw, 2.65rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1.02rem, 0.98rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.8125rem, 0.78rem + 0.12vw, 0.875rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 140ms;
+      --dur-short: 240ms;
+      --dur-long: 480ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    /* Accessibility */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: var(--space-sm);
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 500;
+      z-index: 100;
+      text-decoration: none;
+    }
+    .skip-link:focus { left: var(--space-md); }
+
+    /* Layout containers */
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding-inline: var(--space-lg);
+    }
+    .container * { min-width: 0; }
+
+    /* Static Top Navigation */
+    .site-header {
+      background: var(--background);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-block: var(--space-md);
+    }
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .brand-mark {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .brand-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+      color: var(--on-surface);
+    }
+    .brand-sub {
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .nav-link {
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      font-size: var(--label-size);
+      font-weight: 500;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      transition: color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-link:hover {
+      color: var(--on-surface);
+      background: var(--surface-container-low);
+    }
+
+    /* Alternating Tonal Bands (Showroom Treatment #4) */
+    .band {
+      padding-block: var(--space-2xl);
+      background: var(--background);
+    }
+    .band.alt {
+      background: var(--surface-container-low);
+    }
+    .band.alt .tile {
+      background: var(--background);
+    }
+    .band.alt .well {
+      background: var(--surface-container-low);
+    }
+
+    /* Centered Headline Stack (Showroom Treatment #1) */
+    .headline-stack {
+      text-align: center;
+      max-width: 78ch;
+      margin: 0 auto var(--space-xl);
+    }
+    .eyebrow {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      margin-bottom: var(--space-sm);
+    }
+    .headline-stack h1 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      letter-spacing: var(--headline-tracking);
+      line-height: 1.05;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .headline-stack h2 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      letter-spacing: var(--section-tracking);
+      line-height: 1.08;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .lede {
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--on-surface-variant);
+      max-width: 54ch;
+      margin: var(--space-md) auto 0;
+    }
+
+    /* Pill Actions & Chevron Links (Showroom Treatment #3) */
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .action-row.left { justify-content: flex-start; }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 0;
+      border-radius: var(--rounded);
+      padding: 0.75rem 1.5rem;
+      min-height: 44px;
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-primary:active { transform: scale(0.98); }
+
+    .btn-positive {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      background: var(--positive);
+      color: var(--on-positive);
+      border: 0;
+      border-radius: var(--rounded);
+      padding: 0.75rem 1.5rem;
+      min-height: 44px;
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn-positive:hover { opacity: 0.92; }
+    .btn-positive:active { transform: scale(0.98); }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: 0;
+      border-radius: var(--rounded);
+      padding: 0.75rem 1.35rem;
+      min-height: 44px;
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn-secondary:hover { background: var(--surface-container-high); }
+    .btn-secondary:active { transform: scale(0.98); }
+
+    .link-more {
+      display: inline-flex;
+      align-items: center;
+      color: var(--primary);
+      font-weight: 500;
+      font-size: 0.975rem;
+      text-decoration: none;
+      min-height: 44px;
+      padding-inline: var(--space-xs);
+    }
+    .link-more::after { content: var(--chevron); margin-left: 3px; }
+    .link-more:hover { text-decoration: underline; }
+
+    /* Borderless Rounded Tiles (Showroom Treatment #2) */
+    .tile {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+      border: 0;
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .tile.interactive { cursor: pointer; }
+    .tile.interactive:hover {
+      box-shadow: var(--tile-shadow-hover);
+      transform: translateY(-2px);
+    }
+    .tile.figure { text-align: center; }
+    .tile.figure .fig-label {
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .tile.figure .value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(2rem, 1.5rem + 1.8vw, 2.9rem);
+      letter-spacing: var(--figure-tracking);
+      line-height: 1.05;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .tile.figure .caption {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+      font-weight: 500;
+    }
+
+    /* Chips */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: var(--rounded);
+      padding: 0.25rem 0.75rem;
+      font-size: var(--label-size);
+      font-weight: 500;
+    }
+    .chip.positive {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+    .chip.orange {
+      background: var(--secondary-container);
+      color: var(--secondary);
+    }
+
+    /* Card & Bento Grids */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .bento-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .bento-equal {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .bento-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* Segmented Controls */
+    .segmented-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: var(--space-lg);
+    }
+    .segmented {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      background: var(--surface-container);
+      padding: 4px;
+      border-radius: var(--rounded);
+    }
+    .seg-btn {
+      border: 0;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      padding: 0.55rem 1.1rem;
+      min-height: 44px;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .seg-btn:hover { color: var(--on-surface); }
+    .seg-btn[aria-selected="true"] {
+      background: var(--background);
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+
+    /* Motion Graphics SVG Funnel */
+    .mg-stage {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      margin-top: var(--space-xl);
+    }
+    .mg-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .mg-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+    .mg-svg-wrap {
+      width: 100%;
+      overflow: hidden;
+      border-radius: var(--rounded-md);
+      background: var(--background);
+      padding: var(--space-md);
+    }
+    .mg-flow-line {
+      stroke-dasharray: 8 8;
+      animation: flowDash 1.8s linear infinite;
+    }
+    .mg-flow-line.slow {
+      stroke-dasharray: 6 10;
+      animation: flowDash 2.6s linear infinite;
+    }
+    @keyframes flowDash {
+      from { stroke-dashoffset: 32; }
+      to { stroke-dashoffset: 0; }
+    }
+    .mg-node {
+      cursor: pointer;
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .mg-node:hover { opacity: 0.9; }
+    .mg-detail-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-lg);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    /* Milestones & Authority Timeline */
+    .timeline-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      justify-content: center;
+      margin-bottom: var(--space-lg);
+    }
+    .pill-tab {
+      border: 0;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border-radius: var(--rounded);
+      padding: 0.5rem 1rem;
+      min-height: 44px;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .pill-tab:hover { background: var(--surface-container-high); }
+    .pill-tab.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 600;
+    }
+
+    /* Prose discipline */
+    .prose {
+      max-width: 65ch;
+      color: var(--on-surface);
+    }
+    .prose p { margin: 0 0 var(--space-md); }
+    .prose p:last-child { margin-bottom: 0; }
+    .muted { color: var(--on-surface-variant); }
+    h3 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+
+    /* Form Controls & Simulator Inputs */
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .control-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .control-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .control-hint {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .dual-input-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 118px;
+      gap: var(--space-md);
+      align-items: center;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+      height: 44px;
+    }
+    input[type="number"],
+    input[type="text"],
+    select,
+    textarea {
+      width: 100%;
+      min-height: 44px;
+      background: var(--background);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded-md);
+      padding: 0.55rem 0.85rem;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-variant-numeric: tabular-nums;
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    select { padding-right: 2.25rem; }
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      border-color: var(--primary);
+      box-shadow: var(--focus-ring);
+      outline: none;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .preset-btn {
+      border: 0;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border-radius: var(--rounded);
+      padding: 0.45rem 0.95rem;
+      min-height: 44px;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .preset-btn:hover { background: var(--surface-container-high); }
+    .preset-btn.active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 600;
+    }
+
+    /* Output Metrics inside Simulator */
+    .result-banner {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+    .band.alt .result-banner {
+      background: var(--surface-container-low);
+    }
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .metric-cell .metric-lbl {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+    .metric-cell .metric-val {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.5rem, 1.2rem + 1.1vw, 2.15rem);
+      letter-spacing: var(--figure-tracking);
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      margin-top: 2px;
+    }
+    .metric-cell.highlight .metric-val { color: var(--positive); }
+    .metric-cell.warn .metric-val { color: var(--secondary); }
+
+    .chart-box {
+      position: relative;
+      width: 100%;
+      min-height: 280px;
+      height: 290px;
+    }
+
+    /* Viability Options */
+    .option-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .choice-btn {
+      text-align: left;
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      border-radius: var(--rounded-md);
+      padding: 0.75rem 0.95rem;
+      min-height: 44px;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .choice-btn:hover { background: var(--surface-container-low); }
+    .choice-btn.selected {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* WhatsApp Simulated Device Preview */
+    .wa-card {
+      background: var(--background);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+    }
+    .wa-top {
+      background: var(--positive);
+      color: var(--on-positive);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .wa-body {
+      padding: var(--space-lg);
+      background: var(--surface-container-low);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .wa-bubble {
+      background: var(--background);
+      border-radius: var(--rounded-md);
+      padding: var(--space-md);
+      font-size: 0.92rem;
+      line-height: 1.5;
+      color: var(--on-surface);
+    }
+    .wa-bubble.reply {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+      align-self: flex-start;
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    th {
+      text-align: left;
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      padding: 0.75rem var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    td {
+      padding: 0.85rem var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    th.num, td.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* SEO Map Schematic */
+    .seo-map-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+    .map-well {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .map-node-btn {
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-out);
+    }
+    .map-node-btn:hover { opacity: 0.85; }
+
+    /* SERP Preview */
+    .serp-box {
+      background: var(--background);
+      border-radius: var(--rounded-md);
+      padding: var(--space-lg);
+    }
+    .serp-url {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-bottom: 4px;
+    }
+    .serp-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.15rem;
+      color: var(--primary);
+      margin: 0 0 6px;
+    }
+    .serp-desc {
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Scroll reveal animation (GPU-safe) */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px) scale(0.985);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* List styling */
+    .clean-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .clean-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      font-size: 0.95rem;
+    }
+    .list-icon {
+      flex-shrink: 0;
+      color: var(--primary);
+      margin-top: 3px;
+    }
+    .list-icon.positive { color: var(--positive); }
+    .list-icon.orange { color: var(--secondary); }
+
+    /* Status note */
+    .inline-feedback {
+      margin-top: var(--space-sm);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--positive);
+      min-height: 1.25rem;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--surface-container-low);
+      padding-block: var(--space-xl);
+      border-top: 1px solid var(--outline-variant);
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-lg);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Responsive breakpoints */
+    @media (max-width: 900px) {
+      .bento-2, .seo-map-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .band { padding-block: var(--space-xl); }
+      .tile { padding: var(--space-lg) var(--space-md); }
+      .mg-stage { padding: var(--space-md); }
+      .dual-input-row { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <div class="brand-mark">
+        <span class="brand-title">Celestino García Carreño Abogados</span>
+        <span class="brand-sub">Propuesta de Rediseño Web, Google Ads y SEO Local</span>
+      </div>
+      <nav class="nav-links" aria-label="Secciones de la propuesta">
+        <a class="nav-link" href="#autoridad">Autoridad</a>
+        <a class="nav-link" href="#simulador">Simulador y CTAs</a>
+        <a class="nav-link" href="#google-ads">Google Ads</a>
+        <a class="nav-link" href="#seo-local">SEO Local y Nacional</a>
+        <a class="nav-link" href="#hoja-de-ruta">Plan 90 días</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal">
+    <!-- 1. HERO BAND -->
+    <section class="band" id="inicio">
+      <div class="container">
+        <div class="headline-stack reveal">
+          <span class="eyebrow">Propuesta estratégica · Derecho de Consumo Bancario</span>
+          <h1>Convertir la autoridad del nº 1 en España en captación digital continua</h1>
+          <p class="lede">
+            Un sistema de alta conversión para Celestino García Carreño Abogados: rediseño web centrado en simulador, viabilidad y WhatsApp, campañas de Google Ads de alta intención y dominio SEO desde Avilés a toda España.
+          </p>
+          <div class="action-row">
+            <a class="btn-primary" href="#simulador">Probar el simulador interactivo</a>
+            <a class="link-more" href="#diagnostico">Ver arquitectura de conversión</a>
+          </div>
+        </div>
+
+        <!-- KPI Authority Strip -->
+        <div class="kpi-grid reveal" id="kpi-strip">
+          <div class="tile figure">
+            <div class="fig-label">Litigios ganados</div>
+            <div class="value" data-count="6000" data-prefix="~" data-suffix="">~6.000</div>
+            <div class="caption">Sentencias firmes en toda España</div>
+          </div>
+          <div class="tile figure">
+            <div class="fig-label">Índice Big Data Emérita Legal</div>
+            <div class="value" data-count="100" data-prefix="" data-suffix=" / 100">100 / 100</div>
+            <div class="caption">N.º 1 en Derecho de Consumo</div>
+          </div>
+          <div class="tile figure">
+            <div class="fig-label">Devoluciones alcanzadas</div>
+            <div class="value" data-count="20000" data-prefix=">" data-suffix=" €">&gt;20.000 €</div>
+            <div class="caption">Recuperación en casos individuales</div>
+          </div>
+          <div class="tile figure">
+            <div class="fig-label">Doctrina Tribunal Supremo</div>
+            <div class="value">2016–2026</div>
+            <div class="caption">De WiZink a Carrefour Pass 257/2026</div>
+          </div>
+        </div>
+
+        <!-- Motion Graphics Interactive Funnel Schematic -->
+        <div class="mg-stage reveal">
+          <div class="mg-header">
+            <div>
+              <span class="eyebrow">Arquitectura en movimiento</span>
+              <h3 class="mg-title">Flujo dinámico de captación, cualificación y cierre</h3>
+            </div>
+            <div class="segmented" role="tablist" aria-label="Etapas del embudo digital">
+              <button type="button" class="seg-btn" role="tab" aria-selected="true" onclick="selectFunnelStage('captacion', this)">1. Captación</button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" onclick="selectFunnelStage('cualificacion', this)">2. Cualificación</button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" onclick="selectFunnelStage('conversion', this)">3. Conversión</button>
+            </div>
+          </div>
+
+          <div class="mg-svg-wrap">
+            <svg viewBox="0 0 960 250" width="100%" height="auto" role="img" aria-label="Diagrama animado de captación digital desde Google Ads y SEO hacia el simulador, evaluador y WhatsApp">
+              <!-- Animated Flow Paths -->
+              <path d="M 225 58 C 300 58, 300 125, 370 125" fill="none" stroke="var(--outline)" stroke-width="2" />
+              <path d="M 225 58 C 300 58, 300 125, 370 125" fill="none" stroke="var(--primary)" stroke-width="2.5" class="mg-flow-line" />
+
+              <path d="M 225 125 L 370 125" fill="none" stroke="var(--outline)" stroke-width="2" />
+              <path d="M 225 125 L 370 125" fill="none" stroke="var(--secondary)" stroke-width="2.5" class="mg-flow-line slow" />
+
+              <path d="M 225 192 C 300 192, 300 125, 370 125" fill="none" stroke="var(--outline)" stroke-width="2" />
+              <path d="M 225 192 C 300 192, 300 125, 370 125" fill="none" stroke="var(--positive)" stroke-width="2.5" class="mg-flow-line" />
+
+              <path d="M 590 125 C 655 125, 655 62, 715 62" fill="none" stroke="var(--primary)" stroke-width="2.5" class="mg-flow-line" />
+              <path d="M 590 125 L 715 125" fill="none" stroke="var(--secondary)" stroke-width="2.5" class="mg-flow-line slow" />
+              <path d="M 590 125 C 655 125, 655 188, 715 188" fill="none" stroke="var(--positive)" stroke-width="2.5" class="mg-flow-line" />
+
+              <!-- Left Column: Sources -->
+              <g class="mg-node" onclick="selectFunnelStage('captacion')">
+                <rect x="20" y="30" width="205" height="56" rx="14" fill="var(--surface-container-low)" />
+                <circle cx="42" cy="58" r="6" fill="var(--primary)" />
+                <text x="58" y="54" font-family="Inter Tight, sans-serif" font-weight="700" font-size="14" fill="var(--on-surface)">Google Ads Intención</text>
+                <text x="58" y="72" font-family="Inter, sans-serif" font-size="11.5" fill="var(--on-surface-variant)">WiZink · Carrefour · Phishing</text>
+
+                <rect x="20" y="97" width="205" height="56" rx="14" fill="var(--surface-container-low)" />
+                <circle cx="42" cy="125" r="6" fill="var(--secondary)" />
+                <text x="58" y="121" font-family="Inter Tight, sans-serif" font-weight="700" font-size="14" fill="var(--on-surface)">SEO Local Avilés</text>
+                <text x="58" y="139" font-family="Inter, sans-serif" font-size="11.5" fill="var(--on-surface-variant)">Google Maps + Asturias</text>
+
+                <rect x="20" y="164" width="205" height="56" rx="14" fill="var(--surface-container-low)" />
+                <circle cx="42" cy="192" r="6" fill="var(--positive)" />
+                <text x="58" y="188" font-family="Inter Tight, sans-serif" font-weight="700" font-size="14" fill="var(--on-surface)">SEO Nacional y Prensa</text>
+                <text x="58" y="206" font-family="Inter, sans-serif" font-size="11.5" fill="var(--on-surface-variant)">«El deudor cautivo» + STS 2026</text>
+              </g>
+
+              <!-- Center Column: Hub -->
+              <g class="mg-node" onclick="selectFunnelStage('cualificacion')">
+                <rect x="370" y="55" width="220" height="140" rx="20" fill="var(--primary-container)" />
+                <text x="480" y="88" text-anchor="middle" font-family="Inter, sans-serif" font-weight="600" font-size="12" fill="var(--on-primary-container)">Nueva web de conversión</text>
+                <text x="480" y="118" text-anchor="middle" font-family="Inter Tight, sans-serif" font-weight="700" font-size="18" fill="var(--on-surface)">Prueba de autoridad</text>
+                <text x="480" y="140" text-anchor="middle" font-family="Inter, sans-serif" font-size="12.5" fill="var(--on-surface-variant)">~6.000 éxitos · Emérita 100</text>
+                <rect x="412" y="155" width="136" height="24" rx="12" fill="var(--primary)" />
+                <text x="480" y="171" text-anchor="middle" font-family="Inter, sans-serif" font-weight="600" font-size="11.5" fill="var(--on-primary)">Fricción cero móvil</text>
+              </g>
+
+              <!-- Right Column: 3 Strategic CTAs -->
+              <g class="mg-node" onclick="selectFunnelStage('conversion')">
+                <rect x="715" y="32" width="225" height="58" rx="14" fill="var(--surface-container-low)" />
+                <text x="735" y="57" font-family="Inter Tight, sans-serif" font-weight="700" font-size="14" fill="var(--primary)">Simulador de intereses</text>
+                <text x="735" y="75" font-family="Inter, sans-serif" font-size="11.5" fill="var(--on-surface-variant)">Cálculo inmediato de devolución</text>
+
+                <rect x="715" y="96" width="225" height="58" rx="14" fill="var(--surface-container-low)" />
+                <text x="735" y="121" font-family="Inter Tight, sans-serif" font-weight="700" font-size="14" fill="var(--secondary)">Evaluación gratuita</text>
+                <text x="735" y="139" font-family="Inter, sans-serif" font-size="11.5" fill="var(--on-surface-variant)">Triaje guiado de viabilidad</text>
+
+                <rect x="715" y="160" width="225" height="58" rx="14" fill="var(--positive-container)" />
+                <text x="735" y="185" font-family="Inter Tight, sans-serif" font-weight="700" font-size="14" fill="var(--on-positive-container)">WhatsApp directo</text>
+                <text x="735" y="203" font-family="Inter, sans-serif" font-size="11.5" fill="var(--on-positive-container)">Mensaje precargado al 651 845 135</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="mg-detail-strip" id="funnel-detail-strip">
+            <!-- Dynamically updated by selectFunnelStage -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. AUTHORITY & DIAGNOSTIC BAND (ALT) -->
+    <section class="band alt" id="autoridad">
+      <div class="container">
+        <div class="headline-stack reveal" id="diagnostico">
+          <span class="eyebrow">Por qué el despacho juega en otra liga</span>
+          <h2>Un historial jurisprudencial único que la web actual no monetiza</h2>
+          <p class="lede">
+            Quien contrata una tarjeta revolving busca certeza jurídica antes de entregar sus extractos. Ningún competidor combina su volumen de sentencias en el Supremo con premios europeos y doctrina propia.
+          </p>
+        </div>
+
+        <!-- Interactive Authority Milestones -->
+        <div class="timeline-pills reveal" role="tablist" aria-label="Hitos jurisprudenciales del despacho">
+          <button type="button" class="pill-tab active" onclick="selectMilestone('m2016', this)">Enero 2016 · Avilés</button>
+          <button type="button" class="pill-tab" onclick="selectMilestone('m2017', this)">Junio 2017 · Liberbank</button>
+          <button type="button" class="pill-tab" onclick="selectMilestone('m2020', this)">Marzo 2020 · TS vs. WiZink</button>
+          <button type="button" class="pill-tab" onclick="selectMilestone('m_unicaja', this)">AP Oviedo · Unicaja Phishing</button>
+          <button type="button" class="pill-tab" onclick="selectMilestone('m2026', this)">Febrero 2026 · STS Carrefour Pass</button>
+        </div>
+
+        <div class="bento-2 reveal">
+          <div class="tile" id="milestone-card">
+            <!-- Updated by JS -->
+          </div>
+
+          <!-- Before / After Conversion Audit -->
+          <div class="tile">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); flex-wrap:wrap; margin-bottom:var(--space-md);">
+              <h3 style="margin:0;">Auditoría de conversión web</h3>
+              <div class="segmented" role="tablist" aria-label="Comparativa web actual frente a propuesta">
+                <button type="button" class="seg-btn" role="tab" aria-selected="false" onclick="toggleAudit('actual', this)">Web actual</button>
+                <button type="button" class="seg-btn" role="tab" aria-selected="true" onclick="toggleAudit('propuesta', this)">Nuevo diseño</button>
+              </div>
+            </div>
+            <div id="audit-panel">
+              <!-- Updated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Awards & Specialties Strip -->
+        <div class="bento-equal reveal" style="margin-top: var(--space-lg);">
+          <div class="tile">
+            <span class="chip orange">Reconocimiento internacional</span>
+            <h3 style="margin-top: var(--space-sm);">Avales visibles en el primer pantallazo</h3>
+            <ul class="clean-list">
+              <li><i data-lucide="award" class="list-icon orange" width="18" height="18" aria-hidden="true"></i><span><strong>European Legal Award</strong> en Derecho del Consumidor (2021 y 2023)</span></li>
+              <li><i data-lucide="award" class="list-icon orange" width="18" height="18" aria-hidden="true"></i><span><strong>Business Leaders Award</strong> (2022 y 2023, International Business Magazine)</span></li>
+              <li><i data-lucide="award" class="list-icon orange" width="18" height="18" aria-hidden="true"></i><span><strong>Best CEO a la Excelencia Jurídica 2026</strong> (Urban Beat) y CEO del Año (La Razón, 2022)</span></li>
+              <li><i data-lucide="book-open" class="list-icon" width="18" height="18" aria-hidden="true"></i><span>Obra doctrinal de referencia: <em>«El deudor cautivo. Cómo desmontar el crédito revolving»</em></span></li>
+            </ul>
+          </div>
+
+          <div class="tile">
+            <span class="chip">4 verticales de demanda</span>
+            <h3 style="margin-top: var(--space-sm);">Arquitectura por especialidad reclamable</h3>
+            <ul class="clean-list">
+              <li><i data-lucide="credit-card" class="list-icon" width="18" height="18" aria-hidden="true"></i><span><strong>Tarjetas revolving y usura:</strong> WiZink, Carrefour Pass, préstamos al consumo y falta de transparencia.</span></li>
+              <li><i data-lucide="percent" class="list-icon" width="18" height="18" aria-hidden="true"></i><span><strong>Comisiones por descubierto:</strong> reclamación de posiciones deudoras abusivas (precedente Liberbank 10.747 €).</span></li>
+              <li><i data-lucide="landmark" class="list-icon" width="18" height="18" aria-hidden="true"></i><span><strong>Cláusulas abusivas hipotecarias:</strong> nulidad contractual y restitución de importes indebidos.</span></li>
+              <li><i data-lucide="shield-alert" class="list-icon positive" width="18" height="18" aria-hidden="true"></i><span><strong>Phishing y fraude informático:</strong> recuperación frente al banco por ciberestafas sofisticadas (doctrina Unicaja).</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. HIGH-CONVERSION PROTOTYPES: SIMULATOR + VIABILITY + WHATSAPP -->
+    <section class="band" id="simulador">
+      <div class="container">
+        <div class="headline-stack reveal">
+          <span class="eyebrow">Pilar 1 · Rediseño web orientado a alta conversión</span>
+          <h2>Tres herramientas interactivas que convierten visitas en expedientes</h2>
+          <p class="lede">
+            En lugar de esperar a que el afectado busque un formulario al final de la página, el nuevo diseño integra el simulador de intereses, la evaluación gratuita y el canal directo por WhatsApp en el corazón de la experiencia.
+          </p>
+        </div>
+
+        <!-- INTERACTIVE PROTOTYPE A: REVOLVING INTEREST SIMULATOR -->
+        <div class="tile reveal" style="margin-bottom: var(--space-xl);">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:var(--space-md); margin-bottom:var(--space-lg);">
+            <div>
+              <span class="chip">Prototipo funcional A · Simulador de intereses</span>
+              <h3 style="margin-top: var(--space-xs); font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.75rem);">¿Cuánto ha pagado de más por su tarjeta revolving?</h3>
+              <p class="muted" style="margin:0; max-width:62ch;">Elija un caso tipo basado en las entidades más litigadas o ajuste sus propios datos para visualizar el impacto de la nulidad por usura o falta de transparencia.</p>
+            </div>
+          </div>
+
+          <!-- Presets -->
+          <div class="preset-row" role="group" aria-label="Casos tipo de tarjeta o préstamo">
+            <button type="button" class="preset-btn active" onclick="applySimPreset('wizink', this)">Tarjeta WiZink (26,82% TAE)</button>
+            <button type="button" class="preset-btn" onclick="applySimPreset('carrefour', this)">Carrefour Pass (21,99% TAE)</button>
+            <button type="button" class="preset-btn" onclick="applySimPreset('consumo', this)">Préstamo al consumo (24,50% TAE)</button>
+          </div>
+
+          <div class="bento-2">
+            <!-- Inputs Column -->
+            <div>
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label class="control-label" for="input-capital">Capital dispuesto o financiado (€)</label>
+                  <span class="control-hint">1.000 € – 25.000 €</span>
+                </div>
+                <div class="dual-input-row">
+                  <input type="range" id="slider-capital" min="1000" max="25000" step="250" value="6000" oninput="syncCapitalFromSlider(this.value)">
+                  <input type="number" id="input-capital" min="1000" max="25000" step="250" value="6000" oninput="syncCapitalFromNumber(this.value)">
+                </div>
+              </div>
+
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label class="control-label" for="input-tae">TAE aplicada en el contrato (%)</label>
+                  <span class="control-hint">15% – 32%</span>
+                </div>
+                <div class="dual-input-row">
+                  <input type="range" id="slider-tae" min="15" max="32" step="0.1" value="26.8" oninput="syncTaeFromSlider(this.value)">
+                  <input type="number" id="input-tae" min="15" max="32" step="0.1" value="26.8" oninput="syncTaeFromNumber(this.value)">
+                </div>
+              </div>
+
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label class="control-label" for="input-cuota">Cuota mensual pagada (€/mes)</label>
+                  <span class="control-hint">50 € – 500 €</span>
+                </div>
+                <div class="dual-input-row">
+                  <input type="range" id="slider-cuota" min="50" max="500" step="10" value="150" oninput="syncCuotaFromSlider(this.value)">
+                  <input type="number" id="input-cuota" min="50" max="500" step="10" value="150" oninput="syncCuotaFromNumber(this.value)">
+                </div>
+              </div>
+
+              <div class="control-group" style="margin-bottom:0;">
+                <div class="control-label-row">
+                  <label class="control-label" for="input-meses">Antigüedad pagando cuotas (meses)</label>
+                  <span class="control-hint">6 – 120 meses</span>
+                </div>
+                <div class="dual-input-row">
+                  <input type="range" id="slider-meses" min="6" max="120" step="1" value="48" oninput="syncMesesFromSlider(this.value)">
+                  <input type="number" id="input-meses" min="6" max="120" step="1" value="48" oninput="syncMesesFromNumber(this.value)">
+                </div>
+              </div>
+            </div>
+
+            <!-- Outputs Column -->
+            <div>
+              <div class="result-banner">
+                <div class="result-grid">
+                  <div class="metric-cell">
+                    <div class="metric-lbl">Total pagado en cuotas</div>
+                    <div class="metric-val" id="out-pagado">7.200 €</div>
+                  </div>
+                  <div class="metric-cell warn">
+                    <div class="metric-lbl">Intereses y comisiones abonados</div>
+                    <div class="metric-val" id="out-intereses">5.110 €</div>
+                  </div>
+                  <div class="metric-cell highlight">
+                    <div class="metric-lbl">Estimación recuperable / ahorro</div>
+                    <div class="metric-val" id="out-ahorro">5.110 €</div>
+                  </div>
+                </div>
+                <p class="muted" id="out-diagnosis" style="font-size: var(--label-size); margin: var(--space-md) 0 0;">
+                  Con una TAE del 26,8%, gran parte de su cuota mensual amortiza intereses y no reduce la deuda real. Al declararse la nulidad, solo debe devolver el capital dispuesto.
+                </p>
+              </div>
+
+              <div class="chart-box" style="min-height: 260px; height: 260px;">
+                <canvas id="simChart" aria-label="Gráfico comparativo entre lo pagado al banco y el capital real"></canvas>
+              </div>
+
+              <div class="action-row left" style="margin-top: var(--space-md);">
+                <button type="button" class="btn-primary" onclick="transferSimulatorToEvaluator()">Evaluar viabilidad con estos datos</button>
+                <a class="link-more" href="#whatsapp-canal" onclick="syncWhatsAppFromSim()">Enviar por WhatsApp</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE PROTOTYPE B & C: VIABILITY EVALUATOR + WHATSAPP DIRECT -->
+        <div class="bento-equal reveal" id="viabilidad">
+          <!-- Prototype B: Free Viability Evaluator -->
+          <div class="tile">
+            <span class="chip orange">Prototipo funcional B · Evaluación gratuita</span>
+            <h3 style="margin-top: var(--space-xs);">Evaluador guiado de viabilidad en 4 clics</h3>
+            <p class="muted" style="font-size:0.93rem; margin-bottom: var(--space-lg);">Diseñado para eliminar el abandono que provocan los formularios largos con subida obligatoria de PDFs.</p>
+
+            <div class="control-group">
+              <span class="control-label">1. Producto o entidad afectada</span>
+              <div class="option-grid" id="eval-product-group">
+                <button type="button" class="choice-btn selected" onclick="setEvalField('product', 'revolving', this)">Tarjeta revolving</button>
+                <button type="button" class="choice-btn" onclick="setEvalField('product', 'comisiones', this)">Comisiones descubierto</button>
+                <button type="button" class="choice-btn" onclick="setEvalField('product', 'phishing', this)">Phishing / ciberestafa</button>
+                <button type="button" class="choice-btn" onclick="setEvalField('product', 'hipoteca', this)">Hipoteca abusiva</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <span class="control-label">2. Estado actual de la deuda o cargo</span>
+              <div class="option-grid" id="eval-status-group">
+                <button type="button" class="choice-btn selected" onclick="setEvalField('status', 'activo', this)">Sigo pagando cuotas</button>
+                <button type="button" class="choice-btn" onclick="setEvalField('status', 'cancelado', this)">Deuda ya cancelada</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="eval-province">3. Provincia de residencia</label>
+              <select id="eval-province" onchange="updateViabilityOutput()">
+                <option value="Avilés / Asturias">Avilés / Asturias (Atención presencial y nacional)</option>
+                <option value="Madrid">Madrid</option>
+                <option value="Barcelona">Barcelona</option>
+                <option value="Valencia">Valencia</option>
+                <option value="Sevilla">Sevilla</option>
+                <option value="Otra provincia de España">Otra provincia de España</option>
+              </select>
+            </div>
+
+            <div class="result-banner" style="margin-bottom:0;" id="eval-output-box">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Prototype C: Direct WhatsApp Conversion Channel -->
+          <div class="tile" id="whatsapp-canal">
+            <span class="chip positive">Prototipo funcional C · Canal WhatsApp directo</span>
+            <h3 style="margin-top: var(--space-xs);">Contacto sin fricción con mensaje precargado</h3>
+            <p class="muted" style="font-size:0.93rem; margin-bottom: var(--space-lg);">El usuario móvil no quiere redactar un correo jurídico ni adjuntar documentos de inmediato. El botón de WhatsApp compone automáticamente su resumen para el despacho.</p>
+
+            <div class="wa-card">
+              <div class="wa-top">
+                <div>
+                  <div style="font-weight:700; font-size:0.98rem;">Celestino García Carreño Abogados</div>
+                  <div style="font-size:0.8rem; opacity:0.92;">Teléfono de atención: 651 845 135 · En línea</div>
+                </div>
+                <i data-lucide="message-circle" width="22" height="22" aria-hidden="true"></i>
+              </div>
+              <div class="wa-body">
+                <div class="wa-bubble" id="wa-preview-bubble">
+                  <!-- Populated by JS -->
+                </div>
+                <div class="wa-bubble reply">
+                  Gracias por contactar con el despacho de Celestino García Carreño. Revisamos su contrato sin coste previo y le indicamos la viabilidad exacta según doctrina del Tribunal Supremo.
+                </div>
+              </div>
+            </div>
+
+            <div class="control-group" style="margin-top: var(--space-md); margin-bottom: var(--space-sm);">
+              <label class="control-label" for="wa-custom-note">Personalizar entidad o nota en la simulación</label>
+              <input type="text" id="wa-custom-note" value="Tarjeta WiZink contratada en 2019, sigo pagando cuota fija" oninput="updateWhatsAppPreview()">
+            </div>
+
+            <div class="action-row left" style="margin-top: var(--space-sm);">
+              <button type="button" class="btn-positive" onclick="simulateWhatsAppSend()">Simular envío de consulta cualificada</button>
+            </div>
+            <div class="inline-feedback" id="wa-feedback" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. GOOGLE ADS STRATEGY BAND (ALT) -->
+    <section class="band alt" id="google-ads">
+      <div class="container">
+        <div class="headline-stack reveal">
+          <span class="eyebrow">Pilar 2 · Campañas en Google Ads</span>
+          <h2>Capturar demanda activa de alta intención sin desperdiciar presupuesto</h2>
+          <p class="lede">
+            Estructuramos campañas de búsqueda segmentadas por entidad bancaria y tipo de abuso, filtrando búsquedas informativas gratuitas y llevando cada clic a una landing específica con el simulador activo.
+          </p>
+        </div>
+
+        <div class="segmented-wrap reveal">
+          <div class="segmented" role="tablist" aria-label="Grupos de campaña en Google Ads">
+            <button type="button" class="seg-btn" role="tab" aria-selected="true" onclick="selectAdsCluster('revolving', this)">Revolving (WiZink / Carrefour)</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" onclick="selectAdsCluster('transparencia', this)">Falta de transparencia</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" onclick="selectAdsCluster('phishing', this)">Phishing bancario</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" onclick="selectAdsCluster('comisiones', this)">Comisiones e hipotecas</button>
+          </div>
+        </div>
+
+        <div class="bento-2 reveal">
+          <!-- Left: Ad Cluster Anatomy & Mockup -->
+          <div class="tile" id="ads-cluster-detail">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Right: Interactive Monthly Investment Planner -->
+          <div class="tile">
+            <span class="chip">Escenario ilustrativo de planificación SEM</span>
+            <h3 style="margin-top: var(--space-xs);">Proyección del embudo por presupuesto mensual</h3>
+            <p class="muted" style="font-size:0.9rem;">Modelo estimativo para visualizar cómo el rediseño web y el simulador multiplican el aprovechamiento de cada euro invertido en Google Ads.</p>
+
+            <div class="control-group" style="margin-top: var(--space-md);">
+              <div class="control-label-row">
+                <label class="control-label" for="input-ads-budget">Inversión mensual en medios (€/mes)</label>
+                <span class="control-hint">1.000 € – 6.000 €</span>
+              </div>
+              <div class="dual-input-row">
+                <input type="range" id="slider-ads-budget" min="1000" max="6000" step="250" value="2500" oninput="syncBudgetFromSlider(this.value)">
+                <input type="number" id="input-ads-budget" min="1000" max="6000" step="250" value="2500" oninput="syncBudgetFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="result-banner" style="margin-bottom: var(--space-md);">
+              <div class="result-grid">
+                <div class="metric-cell">
+                  <div class="metric-lbl">Clics de alta intención</div>
+                  <div class="metric-val" id="ads-clicks">1.190</div>
+                </div>
+                <div class="metric-cell">
+                  <div class="metric-lbl">Consultas (Simulador + WA)</div>
+                  <div class="metric-val" id="ads-leads">107</div>
+                </div>
+                <div class="metric-cell highlight">
+                  <div class="metric-lbl">Expedientes viables est.</div>
+                  <div class="metric-val" id="ads-cases">32–42</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="chart-box" style="min-height: 230px; height: 230px;">
+              <canvas id="adsChart" aria-label="Gráfico del embudo proyectado de Google Ads"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. LOCAL & NATIONAL SEO STRATEGY BAND -->
+    <section class="band" id="seo-local">
+      <div class="container">
+        <div class="headline-stack reveal">
+          <span class="eyebrow">Pilar 3 · Posicionamiento SEO Local y Nacional</span>
+          <h2>De Avilés y Asturias al liderazgo orgánico en toda España</h2>
+          <p class="lede">
+            Combinamos la hegemonía en el paquete local de Google Maps en Asturias con una arquitectura de contenidos orientada a sentencias clave como Carrefour Pass (STS 257/2026) y WiZink.
+          </p>
+        </div>
+
+        <div class="seo-map-grid reveal">
+          <!-- Interactive Vector Map Schematic of Spain -->
+          <div class="map-well">
+            <div>
+              <span class="chip orange">Mapa interactivo de cobertura SEO</span>
+              <h3 style="margin-top: var(--space-xs);">Red orgánica desde la sede de Avilés</h3>
+              <p class="muted" style="font-size:0.9rem; margin:0;">Seleccione un nodo territorial para inspeccionar su estrategia SEO específica.</p>
+            </div>
+
+            <div style="background: var(--background); border-radius: var(--rounded-md); padding: var(--space-md);">
+              <svg viewBox="0 0 540 360" width="100%" height="auto" role="img" aria-label="Esquema vectorial de España mostrando la sede en Avilés y cobertura nacional">
+                <!-- Stylized Iberian Peninsula Silhouette -->
+                <path d="M 105 56 L 175 48 L 268 55 L 365 65 L 438 92 L 456 120 L 420 158 L 385 208 L 366 258 L 315 292 L 245 316 L 172 318 L 136 292 L 138 242 L 106 208 L 96 142 L 88 92 Z" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5" />
+
+                <!-- Animated Signal Arcs from Avilés (165, 58) -->
+                <path d="M 165 58 Q 220 115 268 158" fill="none" stroke="var(--primary)" stroke-width="2" class="mg-flow-line" />
+                <path d="M 165 58 Q 315 80 420 116" fill="none" stroke="var(--primary)" stroke-width="2" class="mg-flow-line slow" />
+                <path d="M 165 58 Q 285 150 375 205" fill="none" stroke="var(--secondary)" stroke-width="1.8" class="mg-flow-line" />
+                <path d="M 165 58 Q 180 180 202 274" fill="none" stroke="var(--positive)" stroke-width="1.8" class="mg-flow-line slow" />
+                <path d="M 165 58 L 185 74" fill="none" stroke="var(--secondary)" stroke-width="2.5" />
+
+                <!-- Nodes -->
+                <g class="map-node-btn" onclick="selectSeoRegion('aviles')">
+                  <circle cx="165" cy="58" r="14" fill="var(--secondary-container)" />
+                  <circle cx="165" cy="58" r="7" fill="var(--secondary)" />
+                  <text x="165" y="37" text-anchor="middle" font-family="Inter Tight, sans-serif" font-weight="700" font-size="13" fill="var(--on-surface)">Avilés (Sede)</text>
+                </g>
+
+                <g class="map-node-btn" onclick="selectSeoRegion('asturias')">
+                  <circle cx="205" cy="74" r="6" fill="var(--secondary)" />
+                  <text x="242" y="78" font-family="Inter, sans-serif" font-weight="600" font-size="11.5" fill="var(--on-surface)">Oviedo · Asturias</text>
+                </g>
+
+                <g class="map-node-btn" onclick="selectSeoRegion('madrid')">
+                  <circle cx="268" cy="158" r="8" fill="var(--primary)" />
+                  <text x="268" y="180" text-anchor="middle" font-family="Inter Tight, sans-serif" font-weight="700" font-size="12.5" fill="var(--on-surface)">Madrid (TS)</text>
+                </g>
+
+                <g class="map-node-btn" onclick="selectSeoRegion('barcelona')">
+                  <circle cx="420" cy="116" r="7" fill="var(--primary)" />
+                  <text x="415" y="102" text-anchor="middle" font-family="Inter, sans-serif" font-weight="600" font-size="11.5" fill="var(--on-surface)">Barcelona (ICAB)</text>
+                </g>
+
+                <g class="map-node-btn" onclick="selectSeoRegion('valencia')">
+                  <circle cx="375" cy="205" r="6.5" fill="var(--primary)" />
+                  <text x="394" y="209" font-family="Inter, sans-serif" font-weight="600" font-size="11.5" fill="var(--on-surface)">Valencia</text>
+                </g>
+
+                <g class="map-node-btn" onclick="selectSeoRegion('sevilla')">
+                  <circle cx="202" cy="274" r="6.5" fill="var(--positive)" />
+                  <text x="202" y="295" text-anchor="middle" font-family="Inter, sans-serif" font-weight="600" font-size="11.5" fill="var(--on-surface)">Andalucía</text>
+                </g>
+              </svg>
+            </div>
+
+            <div id="seo-region-box" style="background: var(--background); border-radius: var(--rounded-md); padding: var(--space-md);">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Right Column: Local Pack + National SERP Previewer -->
+          <div class="tile" style="display:flex; flex-direction:column; gap:var(--space-lg);">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm); margin-bottom:var(--space-md);">
+                <h3 style="margin:0;">Simulación de resultados en Google</h3>
+                <div class="segmented" role="tablist" aria-label="Vista previa SEO">
+                  <button type="button" class="seg-btn" role="tab" aria-selected="true" onclick="selectSerpMode('local', this)">Pack Local Avilés</button>
+                  <button type="button" class="seg-btn" role="tab" aria-selected="false" onclick="selectSerpMode('nacional', this)">Orgánico Nacional</button>
+                </div>
+              </div>
+
+              <div class="serp-box" id="serp-preview-box">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+
+            <div>
+              <h3>Pilares técnicos de SEO y E-E-A-T jurídico</h3>
+              <ul class="clean-list">
+                <li><i data-lucide="map-pin" class="list-icon orange" width="18" height="18" aria-hidden="true"></i><span><strong>Google Business Profile optimizado:</strong> ficha de C/ Carreño Miranda, 11 7º-B (Avilés) con categorías legales exactas, publicaciones semanales de sentencias y enlace directo al evaluador.</span></li>
+                <li><i data-lucide="code-2" class="list-icon" width="18" height="18" aria-hidden="true"></i><span><strong>Datos estructurados Schema.org:</strong> marcado <code>LegalService</code>, <code>Attorney</code>, <code>Book</code> («El deudor cautivo») y <code>FAQPage</code> para destacar en fragmentos enriquecidos.</span></li>
+                <li><i data-lucide="file-text" class="list-icon" width="18" height="18" aria-hidden="true"></i><span><strong>Páginas pilar por entidad y sentencia:</strong> URLs dedicadas a WiZink, Carrefour Pass (STS 257/2026), Liberbank y ciberestafa Unicaja conectadas con su blog de actualidad.</span></li>
+                <li><i data-lucide="trending-up" class="list-icon positive" width="18" height="18" aria-hidden="true"></i><span><strong>Autoridad editorial (E-E-A-T):</strong> vinculación directa de sus premios europeos, índice Big Data 100 y apariciones en prensa con cada página transaccional.</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 90-DAY ROADMAP & DELIVERABLES BAND (ALT) -->
+    <section class="band alt" id="hoja-de-ruta">
+      <div class="container">
+        <div class="headline-stack reveal">
+          <span class="eyebrow">Plan de ejecución sin fricción operativa</span>
+          <h2>Hoja de ruta en 90 días: del lanzamiento a la escala nacional</h2>
+          <p class="lede">
+            Despliegue progresivo para que el despacho siga atendiendo sus procedimientos con normalidad mientras activamos cada canal de captación y medimos resultados desde la primera semana.
+          </p>
+        </div>
+
+        <div class="bento-3 reveal">
+          <div class="tile interactive" onclick="highlightRoadmap(1, this)">
+            <span class="chip">Fase 1 · Días 1–30</span>
+            <h3 style="margin-top: var(--space-sm);">Rediseño web CRO y medición</h3>
+            <ul class="clean-list">
+              <li><i data-lucide="check-circle-2" class="list-icon" width="18" height="18" aria-hidden="true"></i><span>Arquitectura de portada con prueba de autoridad y 3 CTAs visibles.</span></li>
+              <li><i data-lucide="check-circle-2" class="list-icon" width="18" height="18" aria-hidden="true"></i><span>Desarrollo del Simulador Revolving y Evaluador de Viabilidad.</span></li>
+              <li><i data-lucide="check-circle-2" class="list-icon" width="18" height="18" aria-hidden="true"></i><span>Integración de WhatsApp con mensaje preconfigurado y analítica de conversiones.</span></li>
+            </ul>
+          </div>
+
+          <div class="tile interactive" onclick="highlightRoadmap(2, this)">
+            <span class="chip orange">Fase 2 · Días 31–60</span>
+            <h3 style="margin-top: var(--space-sm);">Google Ads y SEO Local Asturias</h3>
+            <ul class="clean-list">
+              <li><i data-lucide="check-circle-2" class="list-icon orange" width="18" height="18" aria-hidden="true"></i><span>Activación de campañas de búsqueda segmentadas (WiZink, Carrefour Pass, Phishing).</span></li>
+              <li><i data-lucide="check-circle-2" class="list-icon orange" width="18" height="18" aria-hidden="true"></i><span>Optimización integral de Google Business Profile en Avilés y páginas locales de Asturias.</span></li>
+              <li><i data-lucide="check-circle-2" class="list-icon orange" width="18" height="18" aria-hidden="true"></i><span>Poda semanal de términos negativos y ajuste por coste por expediente viable.</span></li>
+            </ul>
+          </div>
+
+          <div class="tile interactive" onclick="highlightRoadmap(3, this)">
+            <span class="chip positive">Fase 3 · Días 61–90</span>
+            <h3 style="margin-top: var(--space-sm);">Escala nacional y autoridad orgánica</h3>
+            <ul class="clean-list">
+              <li><i data-lucide="check-circle-2" class="list-icon positive" width="18" height="18" aria-hidden="true"></i><span>Despliegue de clústeres SEO nacionales por banco y tipología de cláusula.</span></li>
+              <li><i data-lucide="check-circle-2" class="list-icon positive" width="18" height="18" aria-hidden="true"></i><span>Pruebas A/B sobre titulares y preguntas del simulador para elevar la tasa de cierre.</span></li>
+              <li><i data-lucide="check-circle-2" class="list-icon positive" width="18" height="18" aria-hidden="true"></i><span>Cuadro de mando mensual vinculando inversión digital con altas reales de clientes.</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Executive Summary Table -->
+        <div class="tile reveal" style="margin-top: var(--space-xl);">
+          <h3>Matriz de impacto esperado por canal</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Canal / Palanca</th>
+                  <th>Objetivo principal</th>
+                  <th>CTA dominante</th>
+                  <th class="num">Horizonte de tracción</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Rediseño web CRO</strong></td>
+                  <td>Transformar tráfico existente en consultas cualificadas sin fricción</td>
+                  <td>Simulador + Evaluador + WhatsApp</td>
+                  <td class="num">Semana 3–4</td>
+                </tr>
+                <tr>
+                  <td><strong>Google Ads Búsqueda</strong></td>
+                  <td>Capturar demanda inmediata en revolving, phishing y comisiones</td>
+                  <td>Simulador de intereses</td>
+                  <td class="num">Desde el día 1 de campaña</td>
+                </tr>
+                <tr>
+                  <td><strong>SEO Local (Avilés / Asturias)</strong></td>
+                  <td>Liderar búsquedas de proximidad y Google Maps en el Principado</td>
+                  <td>WhatsApp directo / Cita Avilés</td>
+                  <td class="num">30–60 días</td>
+                </tr>
+                <tr>
+                  <td><strong>SEO Nacional Transaccional</strong></td>
+                  <td>Posicionar sentencias propias (STS 2020 WiZink, STS 257/2026 Carrefour)</td>
+                  <td>Evaluación gratuita de viabilidad</td>
+                  <td class="num">60–90+ días (acumulativo)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Closing CTA Box -->
+        <div class="headline-stack reveal" style="margin-top: var(--space-2xl); margin-bottom: 0;">
+          <span class="eyebrow">Siguiente paso recomendado</span>
+          <h2>Activemos la nueva etapa digital del despacho</h2>
+          <p class="lede">
+            Proponemos una sesión de trabajo presencial en C/ Carreño Miranda, 11 7º-B (Avilés) o por videollamada para validar la arquitectura, aprobar el simulador y lanzar la Fase 1.
+          </p>
+          <div class="action-row">
+            <button type="button" class="btn-primary" onclick="confirmProposalAction()">Confirmar revisión de propuesta</button>
+            <a class="link-more" href="#simulador">Volver a probar el simulador</a>
+          </div>
+          <div class="inline-feedback" id="proposal-feedback" role="status" aria-live="polite" style="text-align:center;"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="color: var(--on-surface);">Propuesta comercial interactiva para Celestino García Carreño Abogados</strong><br>
+        <span>Datos institucionales, sentencias, reconocimientos, libro «El deudor cautivo» y ubicación en C/ Carreño Miranda, 11 7º-B, 33400 Avilés (Asturias) basados en información pública de celestinoabogado.com.</span>
+      </div>
+      <div>
+        <span>Las cifras del simulador de intereses y de proyección SEM son modelos orientativos de demostración y planificación estratégica; cada reclamación requiere estudio documental individualizado.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* =====================================================================
+       1. DATA & STATE (Using backtick template literals for defensive JS)
+       ===================================================================== */
+    const funnelStages = {
+      captacion: [
+        {
+          chip: `Google Ads de alta intención`,
+          title: `Búsquedas con intención de reclamar`,
+          desc: `Anuncios segmentados para «reclamar tarjeta WiZink», «anular Carrefour Pass» o «estafa phishing banco», excluyendo búsquedas meramente informativas.`
+        },
+        {
+          chip: `SEO Local Avilés y Asturias`,
+          title: `Visibilidad dominante en proximidad`,
+          desc: `Optimización de Google Business Profile en C/ Carreño Miranda, 11 7º-B y páginas locales vinculadas a los Juzgados de Avilés y la AP de Oviedo.`
+        },
+        {
+          chip: `SEO Nacional y Prensa`,
+          title: `Tráfico orgánico cualificado`,
+          desc: `Conversión directa desde artículos de actualidad jurídica, prensa y referencias al libro «El deudor cautivo» hacia páginas de acción.`
+        }
+      ],
+      cualificacion: [
+        {
+          chip: `Prueba de autoridad inmediata`,
+          title: `Diferenciación en 3 segundos`,
+          desc: `Visible desde el primer pantallazo: ~6.000 litigios ganados, índice 100 en Big Data Emérita Legal y doble doctrina del Tribunal Supremo.`
+        },
+        {
+          chip: `Fricción cero en móvil`,
+          title: `Sin bloqueos por adjuntos`,
+          desc: `Se sustituye el formulario genérico con subida obligatoria de PDFs por un triaje progresivo adaptado a usuarios móviles.`
+        },
+        {
+          chip: `Mensaje por especialidad`,
+          title: `Rutas claras para cada afectado`,
+          desc: `Recorridos diferenciados según se trate de tarjetas revolving, comisiones de descubierto, cláusulas hipotecarias o phishing bancario.`
+        }
+      ],
+      conversion: [
+        {
+          chip: `Simulador de intereses`,
+          title: `El gancho de mayor retención`,
+          desc: `El usuario introduce su cuota y TAE y descubre al instante el exceso abonado, elevando su motivación para iniciar la reclamación.`
+        },
+        {
+          chip: `Evaluación gratuita de viabilidad`,
+          title: `Lead estructurado para el equipo`,
+          desc: `Entrega al despacho producto, situación de pagos y provincia en cuatro clics, reduciendo llamadas improductivas.`
+        },
+        {
+          chip: `WhatsApp directo · 651 845 135`,
+          title: `Cierre rápido por mensajería`,
+          desc: `Botón estratégico con resumen autogenerado para que el cliente inicie conversación en segundos desde su teléfono.`
+        }
+      ]
+    };
+
+    const milestonesData = {
+      m2016: {
+        badge: `Hito fundacional en consumo · Enero 2016`,
+        title: `Primer triunfo contra la banca en el Juzgado nº 6 de Avilés`,
+        body: `Fundado en el año 2000 en Avilés, el despacho fue pionero en España al interponer en 2016 la primera demanda de usura frente a una tarjeta de WiZink. Aquella sentencia de enero de 2016 obtuvo gran repercusión mediática e inauguró una trayectoria cercana a los 6.000 litigios ganados.`,
+        proposalUse: `En el rediseño web, este hito abre la narrativa de autoridad: «Quienes iniciaron el camino judicial contra el crédito revolving en España».`
+      },
+      m2017: {
+        badge: `Comisiones bancarias · Junio 2017`,
+        title: `Condena a Liberbank: devolución de 10.747 € más costas`,
+        body: `El Juzgado nº 1 de Avilés condenó a Liberbank a restituir 10.747 euros a un cliente avilesino por el cobro indebido de comisiones por descubierto y posición deudora, imponiendo además las costas procesales.`,
+        proposalUse: `Se convierte en prueba social clave dentro de la página vertical de Reclamación de Comisiones y en los anuncios de Google Ads en Asturias.`
+      },
+      m2020: {
+        badge: `Jurisprudencia histórica · 4 de marzo de 2020`,
+        title: `El Tribunal Supremo tumba el recurso de casación de WiZink`,
+        body: `Histórico fallo del Alto Tribunal favorable a la oposición presentada por el despacho frente al recurso de WiZink sobre la usura en tarjetas revolving, consolidando el nombre de Celestino García Carreño en medios nacionales e internacionales.`,
+        proposalUse: `Ancla visual principal junto al simulador de tarjetas WiZink para disparar la confianza justo antes de pulsar «Evaluar viabilidad».`
+      },
+      m_unicaja: {
+        badge: `Ciberestafa y Phishing · Audiencia Provincial de Oviedo`,
+        title: `Condena a Unicaja por negligencia ante ciberestafa sofisticada`,
+        body: `Importante sentencia de la Audiencia Provincial de Oviedo que marca un cambio de criterio: el consumidor persuadido mediante ingeniería social avanzada no comete negligencia grave, obligando a la entidad bancaria a devolverle el dinero sustraído.`,
+        proposalUse: `Permite abrir una campaña específica de Google Ads de altísima urgencia («¿Ha sufrido phishing bancario?») con fuerte ventaja competitiva.`
+      },
+      m2026: {
+        badge: `Doctrina reciente · STS 257/2026, de 17 de febrero`,
+        title: `El Supremo anula la tarjeta Pass de Carrefour por falta de transparencia`,
+        body: `La sentencia 257/2026 valida la tesis defendida durante años por el despacho y recogida en «El deudor cautivo»: las simulaciones formales no sustituyen la transparencia material si el consumidor no pudo comprender la carga económica real del contrato.`,
+        proposalUse: `Principal palanca de actualidad para captar miles de titulares de Carrefour Pass en SEO y Google Ads durante 2026.`
+      }
+    };
+
+    const auditContent = {
+      actual: {
+        badge: `Diagnóstico de la web actual`,
+        items: [
+          { icon: `alert-circle`, cls: `orange`, text: `<strong>Jerarquía dispersa:</strong> carrusel inicial genérico sin mostrar cifras de autoridad (~6.000 éxitos, Emérita Legal 100) en el primer impacto.` },
+          { icon: `alert-circle`, cls: `orange`, text: `<strong>Conversión pasiva al final del scroll:</strong> un único bloque «Escríbenos» con adjunto de documentos que frena al usuario móvil.` },
+          { icon: `alert-circle`, cls: `orange`, text: `<strong>Sin simulador ni triaje previo:</strong> el afectado no puede estimar cuánto dinero puede recuperar antes de contactar.` },
+          { icon: `alert-circle`, cls: `orange`, text: `<strong>Ausencia de WhatsApp estratégico:</strong> se pierde contacto inmediato frente a competidores con atención instantánea.` }
+        ]
+      },
+      propuesta: {
+        badge: `Propuesta de rediseño orientada a conversión`,
+        items: [
+          { icon: `check-circle-2`, cls: `positive`, text: `<strong>Autoridad visible en 3 segundos:</strong> bloque superior con hitos del Tribunal Supremo (WiZink 2020 y Carrefour Pass 2026) y premios europeos.` },
+          { icon: `check-circle-2`, cls: `positive`, text: `<strong>Simulador interactivo embebido:</strong> retiene al usuario y cuantifica su posible devolución en tiempo real.` },
+          { icon: `check-circle-2`, cls: `positive`, text: `<strong>Evaluación gratuita en 4 clics:</strong> cualifica producto, estado de deuda y provincia sin exigir documentos en el primer contacto.` },
+          { icon: `check-circle-2`, cls: `positive`, text: `<strong>Botón WhatsApp inteligente:</strong> envía un resumen preestructurado al 651 845 135 desde cualquier sección.` }
+        ]
+      }
+    };
+
+    const adsClusters = {
+      revolving: {
+        badge: `Campaña prioritaria · Máxima demanda`,
+        title: `Revolving: WiZink, Carrefour Pass, Cetelem y Cofidis`,
+        keywords: [`reclamar tarjeta wizink`, `anular tarjeta carrefour pass`, `abogado tarjetas revolving`, `demanda usura tarjeta credito`],
+        negatives: [`modelo carta gratis`, `foro opinion`, `empleo abogado`, `telefono atencion cliente wizink`],
+        adHeadline: `N.º 1 Derecho Consumo | Sentencia Carrefour Pass 2026 y WiZink`,
+        adDesc: `~6.000 sentencias ganadas. Calcule gratis cuánto puede recuperar con nuestro simulador y evalúe su caso sin compromiso.`,
+        landing: `/reclamar-tarjeta-revolving (con Simulador + WhatsApp)`
+      },
+      transparencia: {
+        badge: `Campaña doctrinal · STS 257/2026`,
+        title: `Falta de transparencia y «El deudor cautivo»`,
+        keywords: [`falta transparencia tarjeta revolving`, `sentencia carrefour pass 2026`, `intereses abusivos prestamo consumo`, `nulidad contrato revolving`],
+        negatives: [`definicion transparencia`, `boe pdf`, `trabajo fin de grado`],
+        adHeadline: `Anulamos su Revolving por Falta de Transparencia | Tribunal Supremo`,
+        adDesc: `Autor de «El deudor cautivo» y pioneros desde 2016. Estudio gratuito de su contrato en 24h por especialistas.`,
+        landing: `/falta-de-transparencia-revolving (con Evaluador 4 pasos)`
+      },
+      phishing: {
+        badge: `Campaña de urgencia · Doctrina AP Oviedo`,
+        title: `Phishing bancario y ciberestafas (Unicaja y banca online)`,
+        keywords: [`reclamar estafa phishing banco`, `abogado fraude bancario sms`, `banco no devuelve dinero estafa`, `suplantacion bancaria reclamar`],
+        negatives: [`como evitar phishing`, `que es sms falso`, `policia nacional denuncia`],
+        adHeadline: `¿Víctima de Phishing Bancario? | Recuperamos su Dinero`,
+        adDesc: `Logramos condena a Unicaja por ciberestafa sofisticada. No asuma la pérdida: evaluación gratuita inmediata por WhatsApp.`,
+        landing: `/phishing-fraude-bancario (con WhatsApp prioritario)`
+      },
+      comisiones: {
+        badge: `Campaña Asturias y nacional · Banca tradicional`,
+        title: `Comisiones por descubierto y cláusulas hipotecarias`,
+        keywords: [`reclamar comisiones descubierto`, `comision posicion deudora abusiva`, `abogado clausulas suelo asturias`, `reclamar gastos hipoteca aviles`],
+        negatives: [`simulador hipoteca compra`, `euribor hoy`, `abrir cuenta sin comisiones`],
+        adHeadline: `Reclame Comisiones Abusivas | Precedente 10.747 € Liberbank`,
+        adDesc: `Índice 100 en Big Data Emérita Legal. Recuperamos comisiones por descubierto y cláusulas hipotecarias en toda España.`,
+        landing: `/comisiones-descubierto-e-hipotecas (con Evaluador + Cita)`
+      }
+    };
+
+    const seoRegions = {
+      aviles: {
+        title: `Avilés · Sede Central (Local Pack prioritario)`,
+        focus: `C/ Carreño Miranda, 11 7º-B · 33400 Avilés`,
+        strategy: `Dominar el Top-3 de Google Maps para «abogado derecho bancario Avilés», «abogado tarjetas revolving Avilés» y «reclamar comisiones Avilés», integrando hitos locales en los Juzgados nº 1 y nº 6.`
+      },
+      asturias: {
+        title: `Oviedo, Gijón y todo el Principado de Asturias`,
+        focus: `Audiencia Provincial de Oviedo · Precedentes Liberbank y Unicaja`,
+        strategy: `Páginas geográficas específicas para Oviedo y Gijón apoyadas en la autoridad de sus sentencias ante la AP de Oviedo sobre ciberestafa y comisiones.`
+      },
+      madrid: {
+        title: `Madrid · Epicentro jurisprudencial y alta competencia`,
+        focus: `Tribunal Supremo (STS WiZink 2020 y STS 257/2026 Carrefour)`,
+        strategy: `Captación orgánica nacional apoyada en las dos sentencias del Tribunal Supremo lideradas por el despacho y su alta tasa de éxito.`
+      },
+      barcelona: {
+        title: `Barcelona y Cataluña · Autoridad doctrinal`,
+        focus: `Ponencias en el ICAB y libro «El deudor cautivo»`,
+        strategy: `Posicionamiento en búsquedas de alta complejidad jurídica sobre transparencia material y simulaciones engañosas de crédito revolving.`
+      },
+      valencia: {
+        title: `Comunidad Valenciana · Expansión transaccional`,
+        focus: `Reclamación 100% digital sin desplazamientos`,
+        strategy: `Landing regional orientada a envío telemático de documentación, evaluación en 4 pasos y firma digital de hoja de encargo.`
+      },
+      sevilla: {
+        title: `Andalucía · Volumen en tarjetas de consumo`,
+        focus: `WiZink, Carrefour Pass y préstamos rápidos`,
+        strategy: `Artículos y páginas de entidad optimizadas para búsquedas de voz y móvil con llamada directa a WhatsApp.`
+      }
+    };
+
+    const serpModes = {
+      local: {
+        badge: `Google Maps · Paquete Local (Avilés / Asturias)`,
+        url: `Google Business Profile · C/ Carreño Miranda, 11 7º-B, Avilés`,
+        title: `Celestino García Carreño Abogados — Expertos en Derecho Bancario`,
+        desc: `Abogado especialista en Derecho Bancario en Avilés · N.º 1 en Derecho de Consumo (Emérita Legal). ~6.000 sentencias ganadas en tarjetas revolving, phishing y comisiones. Tel. 651 845 135 · Evaluación gratuita.`,
+        tags: [`Abierto · Atención presencial y nacional`, `Botón directo: Sitio web / Evaluar caso`, `Publicaciones semanales de sentencias`]
+      },
+      nacional: {
+        badge: `Búsqueda orgánica nacional · Rich Snippet FAQ`,
+        url: `celestinoabogado.com › reclamar-carrefour-pass-sentencia-2026`,
+        title: `Anular Tarjeta Carrefour Pass por Falta de Transparencia (STS 257/2026)`,
+        desc: `El Tribunal Supremo avala nuestra estrategia y anula la tarjeta Pass de Carrefour. Calcule en el simulador cuánto dinero puede recuperar y solicite estudio gratuito con el despacho n.º 1 en Consumo.`,
+        tags: [`Schema LegalService + FAQPage`, `Enlace directo al Simulador Revolving`, `Autoridad E-E-A-T verificada`]
+      }
+    };
+
+    let simChartInstance = null;
+    let adsChartInstance = null;
+
+    const evalState = {
+      product: `Tarjeta revolving (WiZink / Carrefour / Cetelem)`,
+      status: `Sigo pagando cuotas mensuales`,
+      capital: 6000,
+      tae: 26.8,
+      ahorro: 5110
+    };
+
+    /* =====================================================================
+       2. HELPER FUNCTIONS
+       ===================================================================== */
+    function getCssToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function formatEur(n) {
+      return Math.round(n).toLocaleString(`es-ES`) + ` €`;
+    }
+
+    /* =====================================================================
+       3. INTERACTIVE FUNNEL, MILESTONES & AUDIT
+       ===================================================================== */
+    function selectFunnelStage(stageKey, btnEl) {
+      if (btnEl && btnEl.parentElement) {
+        const tabs = btnEl.parentElement.querySelectorAll(`.seg-btn`);
+        tabs.forEach(function (t) { t.setAttribute(`aria-selected`, `false`); });
+        btnEl.setAttribute(`aria-selected`, `true`);
+      } else {
+        const allTabs = document.querySelectorAll(`.mg-header .seg-btn`);
+        const mapIdx = { captacion: 0, cualificacion: 1, conversion: 2 };
+        allTabs.forEach(function (t, i) {
+          t.setAttribute(`aria-selected`, i === mapIdx[stageKey] ? `true` : `false`);
+        });
+      }
+
+      const strip = document.getElementById(`funnel-detail-strip`);
+      const items = funnelStages[stageKey];
+      if (!strip || !items) return;
+
+      strip.innerHTML = items.map(function (item) {
+        return `<div style="background: var(--background); border-radius: var(--rounded-md); padding: var(--space-md);">
+          <span class="chip" style="margin-bottom: var(--space-xs);">${item.chip}</span>
+          <h4 style="margin: var(--space-xs) 0; font-family: var(--font-headline); font-weight: 600; font-size: 1.02rem;">${item.title}</h4>
+          <p class="muted" style="margin:0; font-size: 0.9rem;">${item.desc}</p>
+        </div>`;
+      }).join(``);
+    }
+
+    function selectMilestone(key, btnEl) {
+      const container = document.querySelector(`.timeline-pills`);
+      if (container && btnEl) {
+        container.querySelectorAll(`.pill-tab`).forEach(function (b) { b.classList.remove(`active`); });
+        btnEl.classList.add(`active`);
+      }
+      const data = milestonesData[key];
+      const card = document.getElementById(`milestone-card`);
+      if (!data || !card) return;
+
+      card.innerHTML = `
+        <span class="chip">${data.badge}</span>
+        <h3 style="margin-top: var(--space-sm);">${data.title}</h3>
+        <p>${data.body}</p>
+        <div style="background: var(--surface-container-low); border-radius: var(--rounded-md); padding: var(--space-md); margin-top: var(--space-md);">
+          <strong style="font-size: var(--label-size); color: var(--secondary); display:block; margin-bottom: 4px;">Aplicación en la nueva web</strong>
+          <span style="font-size: 0.92rem; color: var(--on-surface);">${data.proposalUse}</span>
+        </div>
+      `;
+    }
+
+    function toggleAudit(mode, btnEl) {
+      if (btnEl && btnEl.parentElement) {
+        btnEl.parentElement.querySelectorAll(`.seg-btn`).forEach(function (b) { b.setAttribute(`aria-selected`, `false`); });
+        btnEl.setAttribute(`aria-selected`, `true`);
+      }
+      const panel = document.getElementById(`audit-panel`);
+      const data = auditContent[mode];
+      if (!panel || !data) return;
+
+      panel.innerHTML = `
+        <span class="chip ${mode === 'propuesta' ? 'positive' : 'orange'}" style="margin-bottom: var(--space-md);">${data.badge}</span>
+        <ul class="clean-list">
+          ${data.items.map(function (it) {
+            return `<li><i data-lucide="${it.icon}" class="list-icon ${it.cls}" width="18" height="18" aria-hidden="true"></i><span>${it.text}</span></li>`;
+          }).join(``)}
+        </ul>
+      `;
+      if (typeof lucide !== `undefined`) lucide.createIcons();
+    }
+
+    /* =====================================================================
+       4. INTERACTIVE REVOLVING SIMULATOR (Dedicated dual-input handlers)
+       ===================================================================== */
+    function applySimPreset(presetKey, btnEl) {
+      if (btnEl && btnEl.parentElement) {
+        btnEl.parentElement.querySelectorAll(`.preset-btn`).forEach(function (b) { b.classList.remove(`active`); });
+        btnEl.classList.add(`active`);
+      }
+      const presets = {
+        wizink: { capital: 6000, tae: 26.8, cuota: 150, meses: 48 },
+        carrefour: { capital: 4500, tae: 21.9, cuota: 120, meses: 42 },
+        consumo: { capital: 8000, tae: 24.5, cuota: 210, meses: 54 }
+      };
+      const p = presets[presetKey];
+      if (!p) return;
+
+      const sCap = document.getElementById(`slider-capital`);
+      const iCap = document.getElementById(`input-capital`);
+      const sTae = document.getElementById(`slider-tae`);
+      const iTae = document.getElementById(`input-tae`);
+      const sCuo = document.getElementById(`slider-cuota`);
+      const iCuo = document.getElementById(`input-cuota`);
+      const sMes = document.getElementById(`slider-meses`);
+      const iMes = document.getElementById(`input-meses`);
+
+      if (sCap && iCap) { sCap.value = p.capital; iCap.value = p.capital; }
+      if (sTae && iTae) { sTae.value = p.tae; iTae.value = p.tae; }
+      if (sCuo && iCuo) { sCuo.value = p.cuota; iCuo.value = p.cuota; }
+      if (sMes && iMes) { sMes.value = p.meses; iMes.value = p.meses; }
+
+      recalculateSimulator();
+    }
+
+    function syncCapitalFromSlider(val) {
+      const inp = document.getElementById(`input-capital`);
+      if (inp) inp.value = val;
+      recalculateSimulator();
+    }
+    function syncCapitalFromNumber(val) {
+      const sld = document.getElementById(`slider-capital`);
+      const clamped = Math.min(25000, Math.max(1000, Number(val) || 1000));
+      if (sld) sld.value = clamped;
+      recalculateSimulator();
+    }
+
+    function syncTaeFromSlider(val) {
+      const inp = document.getElementById(`input-tae`);
+      if (inp) inp.value = val;
+      recalculateSimulator();
+    }
+    function syncTaeFromNumber(val) {
+      const sld = document.getElementById(`slider-tae`);
+      const clamped = Math.min(32, Math.max(15, Number(val) || 15));
+      if (sld) sld.value = clamped;
+      recalculateSimulator();
+    }
+
+    function syncCuotaFromSlider(val) {
+      const inp = document.getElementById(`input-cuota`);
+      if (inp) inp.value = val;
+      recalculateSimulator();
+    }
+    function syncCuotaFromNumber(val) {
+      const sld = document.getElementById(`slider-cuota`);
+      const clamped = Math.min(500, Math.max(50, Number(val) || 50));
+      if (sld) sld.value = clamped;
+      recalculateSimulator();
+    }
+
+    function syncMesesFromSlider(val) {
+      const inp = document.getElementById(`input-meses`);
+      if (inp) inp.value = val;
+      recalculateSimulator();
+    }
+    function syncMesesFromNumber(val) {
+      const sld = document.getElementById(`slider-meses`);
+      const clamped = Math.min(120, Math.max(6, Number(val) || 6));
+      if (sld) sld.value = clamped;
+      recalculateSimulator();
+    }
+
+    function recalculateSimulator() {
+      const iCap = document.getElementById(`input-capital`);
+      const iTae = document.getElementById(`input-tae`);
+      const iCuo = document.getElementById(`input-cuota`);
+      const iMes = document.getElementById(`input-meses`);
+      if (!iCap || !iTae || !iCuo || !iMes) return;
+
+      const capital = Math.min(25000, Math.max(1000, Number(iCap.value) || 6000));
+      const tae = Math.min(32, Math.max(15, Number(iTae.value) || 26.8));
+      const cuota = Math.min(500, Math.max(50, Number(iCuo.value) || 150));
+      const meses = Math.min(120, Math.max(6, Number(iMes.value) || 48));
+
+      // Monthly compound rate from TAE: r = (1 + TAE)^(1/12) - 1
+      const r = Math.pow(1 + tae / 100, 1 / 12) - 1;
+      let balance = capital;
+      let totalPaid = 0;
+      let totalInterest = 0;
+      let principalAmortized = 0;
+
+      const chartLabels = [];
+      const paidSeries = [];
+      const principalSeries = [];
+
+      const step = meses > 48 ? 6 : 3;
+
+      for (let m = 1; m <= meses; m++) {
+        const interestM = balance * r;
+        totalInterest += interestM;
+        totalPaid += cuota;
+        const amortM = cuota - interestM;
+        if (amortM > 0) {
+          principalAmortized += amortM;
+          balance = Math.max(0, balance - amortM);
+        } else {
+          // Negative amortization (debt trap: "deudor cautivo")
+          balance += Math.abs(amortM);
+        }
+
+        if (m % step === 0 || m === meses) {
+          chartLabels.push(`Mes ${m}`);
+          paidSeries.push(Math.round(totalPaid));
+          principalSeries.push(Math.round(Math.min(totalPaid, capital)));
+        }
+      }
+
+      // Under nullity (Ley de Represión de la Usura / Lack of Transparency):
+      // Borrower only returns principal disposed (capital). Any paid excess above capital is refunded,
+      // and unpaid accrued interest is annulled.
+      const excesoSobreCapital = Math.max(0, totalPaid - capital);
+      const beneficioTotalNulidad = Math.round(totalInterest);
+
+      evalState.capital = capital;
+      evalState.tae = tae;
+      evalState.ahorro = beneficioTotalNulidad;
+
+      const elPagado = document.getElementById(`out-pagado`);
+      const elIntereses = document.getElementById(`out-intereses`);
+      const elAhorro = document.getElementById(`out-ahorro`);
+      const elDiag = document.getElementById(`out-diagnosis`);
+
+      if (elPagado) elPagado.textContent = formatEur(totalPaid);
+      if (elIntereses) elIntereses.textContent = formatEur(totalInterest);
+      if (elAhorro) elAhorro.textContent = formatEur(beneficioTotalNulidad);
+
+      if (elDiag) {
+        if (excesoSobreCapital > 0) {
+          elDiag.textContent = `Ha abonado ${formatEur(totalPaid)} frente a un capital de ${formatEur(capital)}. Con la nulidad del contrato recuperaría ${formatEur(excesoSobreCapital)} cobrados de más y anularía los ${formatEur(Math.max(0, beneficioTotalNulidad - excesoSobreCapital))} restantes de intereses.`;
+        } else {
+          elDiag.textContent = `Con una TAE del ${tae.toFixed(1)}%, lleva acumulados ${formatEur(totalInterest)} en intereses frente al capital inicial de ${formatEur(capital)}. La nulidad elimina todos los intereses y recalcula su deuda solo sobre el principal.`;
+        }
+      }
+
+      updateSimChart(chartLabels, paidSeries, principalSeries);
+      updateWhatsAppPreview();
+    }
+
+    function updateSimChart(labels, paidSeries, principalSeries) {
+      const canvas = document.getElementById(`simChart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      const cOrange = getCssToken(`--data-2`);
+      const cBlue = getCssToken(`--data-1`);
+      const cText = getCssToken(`--on-surface-variant`);
+      const cGrid = getCssToken(`--outline-variant`);
+
+      if (simChartInstance) {
+        simChartInstance.data.labels = labels;
+        simChartInstance.data.datasets[0].data = paidSeries;
+        simChartInstance.data.datasets[1].data = principalSeries;
+        simChartInstance.update();
+        return;
+      }
+
+      simChartInstance = new Chart(canvas, {
+        type: `line`,
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              label: `Total pagado con TAE bancaria`,
+              data: paidSeries,
+              borderColor: cOrange,
+              backgroundColor: cOrange,
+              borderWidth: 2.5,
+              tension: 0.25,
+              pointRadius: 3
+            },
+            {
+              label: `Límite máximo a devolver (solo capital)`,
+              data: principalSeries,
+              borderColor: cBlue,
+              backgroundColor: cBlue,
+              borderWidth: 2.5,
+              borderDash: [6, 4],
+              tension: 0.2,
+              pointRadius: 2
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: `bottom`,
+              labels: { color: cText, boxWidth: 14, font: { family: `Inter`, size: 12 } }
+            },
+            tooltip: {
+              callbacks: {
+                label: function (ctx) { return `${ctx.dataset.label}: ${ctx.parsed.y.toLocaleString('es-ES')} €`; }
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { color: cText, font: { family: `Inter`, size: 11 } }
+            },
+            y: {
+              grid: { color: cGrid },
+              ticks: {
+                color: cText,
+                font: { family: `Inter`, size: 11 },
+                callback: function (v) { return v.toLocaleString(`es-ES`) + ` €`; }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function transferSimulatorToEvaluator() {
+      const target = document.getElementById(`viabilidad`);
+      updateViabilityOutput();
+      updateWhatsAppPreview();
+      if (target) target.scrollIntoView({ behavior: `smooth` });
+    }
+
+    /* =====================================================================
+       5. VIABILITY EVALUATOR & WHATSAPP PREVIEW
+       ===================================================================== */
+    const evalProductMap = {
+      revolving: `Tarjeta revolving (WiZink / Carrefour / Cetelem)`,
+      comisiones: `Comisiones de descubierto / posición deudora`,
+      phishing: `Phishing o ciberestafa bancaria`,
+      hipoteca: `Cláusulas abusivas hipotecarias`
+    };
+    const evalStatusMap = {
+      activo: `Sigo pagando cuotas mensuales`,
+      cancelado: `Ya cancelé la deuda pero pagué intereses altos`
+    };
+
+    function setEvalField(field, value, btnEl) {
+      if (field === `product`) {
+        evalState.product = evalProductMap[value] || value;
+      } else if (field === `status`) {
+        evalState.status = evalStatusMap[value] || value;
+      } else {
+        evalState[field] = value;
+      }
+      if (btnEl && btnEl.parentElement) {
+        btnEl.parentElement.querySelectorAll(`.choice-btn`).forEach(function (b) { b.classList.remove(`selected`); });
+        btnEl.classList.add(`selected`);
+      }
+      updateViabilityOutput();
+      updateWhatsAppPreview();
+    }
+
+    function updateViabilityOutput() {
+      const box = document.getElementById(`eval-output-box`);
+      const provEl = document.getElementById(`eval-province`);
+      if (!box) return;
+      const province = provEl ? provEl.value : `Avilés / Asturias`;
+
+      let precedent = `Doctrina del Tribunal Supremo (WiZink 2020 y STS 257/2026 Carrefour Pass).`;
+      if (evalState.product.indexOf(`Comisiones`) !== -1) {
+        precedent = `Precedente directo del despacho frente a Liberbank (condena de 10.747 € más costas).`;
+      } else if (evalState.product.indexOf(`Phishing`) !== -1) {
+        precedent = `Sentencia de la AP de Oviedo frente a Unicaja: sin negligencia grave del consumidor.`;
+      } else if (evalState.product.indexOf(`Hipoteca`) !== -1) {
+        precedent = `Jurisprudencia consolidada sobre nulidad de cláusulas abusivas hipotecarias.`;
+      }
+
+      box.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm); margin-bottom: var(--space-sm);">
+          <span class="chip positive">Alta viabilidad preliminar</span>
+          <span class="muted" style="font-size: var(--label-size);">${province}</span>
+        </div>
+        <div style="font-family: var(--font-headline); font-weight: 700; font-size: 1.1rem; margin-bottom: 6px;">
+          ${evalState.product} · ${evalState.status}
+        </div>
+        <p class="muted" style="font-size: 0.9rem; margin: 0;">${precedent}</p>
+      `;
+    }
+
+    function updateWhatsAppPreview() {
+      const bubble = document.getElementById(`wa-preview-bubble`);
+      const noteEl = document.getElementById(`wa-custom-note`);
+      const provEl = document.getElementById(`eval-province`);
+      if (!bubble) return;
+
+      const note = noteEl && noteEl.value.trim() ? noteEl.value.trim() : `Solicitud de estudio gratuito`;
+      const province = provEl ? provEl.value : `Avilés / Asturias`;
+
+      bubble.innerHTML = `
+        <strong>Mensaje automático al 651 845 135:</strong><br>
+        «Hola, solicito evaluación gratuita de viabilidad. Producto: <em>${evalState.product}</em>. Situación: <em>${evalState.status}</em>. Provincia: <em>${province}</em>. Estimación simulador: <em>${formatEur(evalState.ahorro)}</em> (${evalState.tae.toFixed(1)}% TAE). Detalle: ${note}.»
+      `;
+    }
+
+    function syncWhatsAppFromSim() {
+      const noteEl = document.getElementById(`wa-custom-note`);
+      if (noteEl) {
+        noteEl.value = `Capital ${formatEur(evalState.capital)} al ${evalState.tae.toFixed(1)}% TAE desde el simulador`;
+      }
+      updateWhatsAppPreview();
+    }
+
+    function simulateWhatsAppSend() {
+      const fb = document.getElementById(`wa-feedback`);
+      if (!fb) return;
+      fb.textContent = `Consulta simulada correctamente: el despacho recibiría el expediente precualificado en el 651 845 135 sin exigir registro previo.`;
+    }
+
+    /* =====================================================================
+       6. GOOGLE ADS CLUSTER EXPLORER & PROJECTION
+       ===================================================================== */
+    function selectAdsCluster(key, btnEl) {
+      if (btnEl && btnEl.parentElement) {
+        btnEl.parentElement.querySelectorAll(`.seg-btn`).forEach(function (b) { b.setAttribute(`aria-selected`, `false`); });
+        btnEl.setAttribute(`aria-selected`, `true`);
+      }
+      const box = document.getElementById(`ads-cluster-detail`);
+      const c = adsClusters[key];
+      if (!box || !c) return;
+
+      box.innerHTML = `
+        <span class="chip">${c.badge}</span>
+        <h3 style="margin-top: var(--space-sm);">${c.title}</h3>
+
+        <div style="background: var(--surface-container-low); border-radius: var(--rounded-md); padding: var(--space-md); margin-bottom: var(--space-md);">
+          <div style="font-size: var(--label-size); color: var(--on-surface-variant); margin-bottom: 4px;">Anuncio patrocinado · celestinoabogado.com</div>
+          <div style="font-family: var(--font-headline); font-weight: 700; color: var(--primary); font-size: 1.08rem; margin-bottom: 4px;">${c.adHeadline}</div>
+          <div style="font-size: 0.9rem; color: var(--on-surface);">${c.adDesc}</div>
+        </div>
+
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); gap: var(--space-md);">
+          <div>
+            <strong style="font-size: var(--label-size); color: var(--positive); display:block; margin-bottom: 6px;">Términos de puja exacta</strong>
+            <ul class="clean-list">
+              ${c.keywords.map(function (k) {
+                return `<li><i data-lucide="plus-circle" class="list-icon positive" width="16" height="16" aria-hidden="true"></i><span>${k}</span></li>`;
+              }).join(``)}
+            </ul>
+          </div>
+          <div>
+            <strong style="font-size: var(--label-size); color: var(--error); display:block; margin-bottom: 6px;">Palabras clave negativas</strong>
+            <ul class="clean-list">
+              ${c.negatives.map(function (n) {
+                return `<li><i data-lucide="minus-circle" class="list-icon orange" width="16" height="16" aria-hidden="true"></i><span>${n}</span></li>`;
+              }).join(``)}
+            </ul>
+          </div>
+        </div>
+
+        <div style="margin-top: var(--space-md); padding-top: var(--space-sm); border-top: 1px solid var(--outline-variant); font-size: var(--label-size); color: var(--on-surface-variant);">
+          Destino de conversión: <strong style="color: var(--on-surface);">${c.landing}</strong>
+        </div>
+      `;
+      if (typeof lucide !== `undefined`) lucide.createIcons();
+    }
+
+    function syncBudgetFromSlider(val) {
+      const inp = document.getElementById(`input-ads-budget`);
+      if (inp) inp.value = val;
+      updateAdsProjection();
+    }
+    function syncBudgetFromNumber(val) {
+      const sld = document.getElementById(`slider-ads-budget`);
+      const clamped = Math.min(6000, Math.max(1000, Number(val) || 1000));
+      if (sld) sld.value = clamped;
+      updateAdsProjection();
+    }
+
+    function updateAdsProjection() {
+      const inp = document.getElementById(`input-ads-budget`);
+      if (!inp) return;
+      const budget = Math.min(6000, Math.max(1000, Number(inp.value) || 2500));
+
+      // Illustrative planning model: ~2.10 EUR CPC legal search, ~9% CRO conversion rate, ~30-40% viable rate
+      const clicks = Math.round(budget / 2.1);
+      const leads = Math.round(clicks * 0.09);
+      const casesMin = Math.round(leads * 0.30);
+      const casesMax = Math.round(leads * 0.39);
+
+      const elClicks = document.getElementById(`ads-clicks`);
+      const elLeads = document.getElementById(`ads-leads`);
+      const elCases = document.getElementById(`ads-cases`);
+
+      if (elClicks) elClicks.textContent = clicks.toLocaleString(`es-ES`);
+      if (elLeads) elLeads.textContent = leads.toLocaleString(`es-ES`);
+      if (elCases) elCases.textContent = `${casesMin}–${casesMax}`;
+
+      updateAdsChart(clicks, leads, Math.round((casesMin + casesMax) / 2));
+    }
+
+    function updateAdsChart(clicks, leads, casesAvg) {
+      const canvas = document.getElementById(`adsChart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      const cBlue = getCssToken(`--data-1`);
+      const cOrange = getCssToken(`--data-2`);
+      const cGreen = getCssToken(`--data-3`);
+      const cText = getCssToken(`--on-surface-variant`);
+      const cGrid = getCssToken(`--outline-variant`);
+
+      const dataArr = [clicks, leads, casesAvg];
+
+      if (adsChartInstance) {
+        adsChartInstance.data.datasets[0].data = dataArr;
+        adsChartInstance.update();
+        return;
+      }
+
+      adsChartInstance = new Chart(canvas, {
+        type: `bar`,
+        data: {
+          labels: [`Clics cualificados`, `Consultas (Simulador/WA)`, `Casos viables est.`],
+          datasets: [{
+            label: `Volumen mensual estimado`,
+            data: dataArr,
+            backgroundColor: [cBlue, cOrange, cGreen],
+            borderRadius: 6,
+            barPercentage: 0.55
+          }]
+        },
+        options: {
+          indexAxis: `y`,
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false }
+          },
+          scales: {
+            x: {
+              grid: { color: cGrid },
+              ticks: { color: cText, font: { family: `Inter`, size: 11 } }
+            },
+            y: {
+              grid: { display: false },
+              ticks: { color: cText, font: { family: `Inter`, size: 12, weight: `600` } }
+            }
+          }
+        }
+      });
+    }
+
+    /* =====================================================================
+       7. LOCAL & NATIONAL SEO INTERACTIVITY
+       ===================================================================== */
+    function selectSeoRegion(key) {
+      const box = document.getElementById(`seo-region-box`);
+      const r = seoRegions[key];
+      if (!box || !r) return;
+
+      box.innerHTML = `
+        <div style="font-family: var(--font-headline); font-weight: 700; font-size: 1.05rem; color: var(--on-surface);">${r.title}</div>
+        <div style="font-size: var(--label-size); color: var(--primary); font-weight: 600; margin: 4px 0 8px;">${r.focus}</div>
+        <p class="muted" style="font-size: 0.9rem; margin: 0;">${r.strategy}</p>
+      `;
+    }
+
+    function selectSerpMode(mode, btnEl) {
+      if (btnEl && btnEl.parentElement) {
+        btnEl.parentElement.querySelectorAll(`.seg-btn`).forEach(function (b) { b.setAttribute(`aria-selected`, `false`); });
+        btnEl.setAttribute(`aria-selected`, `true`);
+      }
+      const box = document.getElementById(`serp-preview-box`);
+      const s = serpModes[mode];
+      if (!box || !s) return;
+
+      box.innerHTML = `
+        <span class="chip ${mode === 'local' ? 'orange' : ''}" style="margin-bottom: var(--space-sm);">${s.badge}</span>
+        <div class="serp-url">${s.url}</div>
+        <h4 class="serp-title">${s.title}</h4>
+        <p class="serp-desc">${s.desc}</p>
+        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top: var(--space-md);">
+          ${s.tags.map(function (t) {
+            return `<span style="background: var(--surface-container-low); color: var(--on-surface); padding: 4px 10px; border-radius: var(--rounded); font-size: 0.8rem; font-weight: 500;">${t}</span>`;
+          }).join(``)}
+        </div>
+      `;
+    }
+
+    /* =====================================================================
+       8. ROADMAP & CLOSING FEEDBACK
+       ===================================================================== */
+    function highlightRoadmap(phase, cardEl) {
+      const cards = document.querySelectorAll(`#hoja-de-ruta .bento-3 .tile`);
+      cards.forEach(function (c) { c.style.boxShadow = `none`; });
+      if (cardEl) {
+        cardEl.style.boxShadow = `var(--tile-shadow-hover)`;
+      }
+    }
+
+    function confirmProposalAction() {
+      const fb = document.getElementById(`proposal-feedback`);
+      if (!fb) return;
+      fb.textContent = `Propuesta lista para revisión conjunta en Avilés (C/ Carreño Miranda, 11 7º-B) o por videollamada con el equipo de Celestino García Carreño Abogados.`;
+    }
+
+    /* =====================================================================
+       9. ANIMATED COUNTERS & SCROLL REVEALS
+       ===================================================================== */
+    function initScrollReveals() {
+      const els = document.querySelectorAll(`.reveal`);
+      if (!(`IntersectionObserver` in window)) {
+        els.forEach(function (el) { el.classList.add(`visible`); });
+        return;
+      }
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`visible`);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      els.forEach(function (el) { observer.observe(el); });
+    }
+
+    function animateCountersOnce() {
+      const reduced = window.matchMedia && window.matchMedia(`(prefers-reduced-motion: reduce)`).matches;
+      const counters = document.querySelectorAll(`#kpi-strip .value[data-count]`);
+      if (reduced || !(`IntersectionObserver` in window)) return;
+
+      const obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          const el = entry.target;
+          obs.unobserve(el);
+          const target = Number(el.dataset.count) || 0;
+          const prefix = el.dataset.prefix || ``;
+          const suffix = el.dataset.suffix || ``;
+          const startTime = performance.now();
+          const duration = 900;
+
+          function step(now) {
+            const progress = Math.min(1, (now - startTime) / duration);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            const current = Math.round(target * eased);
+            el.textContent = prefix + current.toLocaleString(`es-ES`) + suffix;
+            if (progress < 1) requestAnimationFrame(step);
+          }
+          requestAnimationFrame(step);
+        });
+      }, { threshold: 0.25 });
+
+      counters.forEach(function (c) { obs.observe(c); });
+    }
+
+    /* =====================================================================
+       10. BOOTSTRAP
+       ===================================================================== */
+    document.addEventListener(`DOMContentLoaded`, function () {
+      selectFunnelStage(`captacion`);
+      selectMilestone(`m2016`);
+      toggleAudit(`propuesta`);
+      recalculateSimulator();
+      updateViabilityOutput();
+      updateWhatsAppPreview();
+      selectAdsCluster(`revolving`);
+      updateAdsProjection();
+      selectSeoRegion(`aviles`);
+      selectSerpMode(`local`);
+      initScrollReveals();
+      animateCountersOnce();
+      if (typeof lucide !== `undefined`) lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
